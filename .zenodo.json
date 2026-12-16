@@ -1,0 +1,28 @@
+{
+  "title": "Sharp Two-Term Weyl Laws for the No-Slip Stokes and Clamped Buckling Problems",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For smooth bounded Euclidean domains in dimension d ≥ 2, the no-slip Stokes and clamped buckling counting functions have a common boundary deficit relative to d − 1 and one copy of the scalar Dirichlet count, respectively. At frequency R the deficit is a<sub>d−1</sub>b<sub>d</sub>|∂Ω|R<sup>d−1</sup> + o(R<sup>d−1</sup>), where a<sub>j</sub> = ω<sub>j</sub>/(2π)<sup>j</sup>, b<sub>d</sub> = ω<sub>d−1</sub>/(dω<sub>d</sub>) and ω<sub>j</sub> is the volume of the unit j-ball. Both asymptotics hold for strict and inclusive cutoffs.</p><p>Under Ivrii’s nonperiodicity condition the proof reduces both problems to three boundary indices and the scalar Dirichlet two-term law. Splitting off the Dirichlet gradients gives an exact cancellation in the full relative one-form response. A Cayley transform on all tangential polarizations permits the evaluation of fixed trace moments by propagation along individual billiard chords. The periodic-set theorem of Peng and Wu yields the all-domain corollary. Bessel spectra on the unit disk and the unit three-ball give independent derivations of the surface coefficients.</p>",
+  "keywords": [
+    "Weyl law",
+    "Stokes operator",
+    "clamped buckling",
+    "Krein–von Neumann Laplacian",
+    "spectral asymptotics",
+    "Euclidean billiards"
+  ]
+}
