@@ -49,24 +49,31 @@
 \title{\bfseries\LARGE Sharp Two-Term Weyl Laws for the\\
  No-Slip Stokes and Clamped Buckling Problems}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 16, 2026}
+\date{December 16, 2026; expanded December 25, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove sharp two-term asymptotics for the unsmoothed no-slip Stokes
-and clamped buckling counts on smooth bounded Euclidean domains in
-dimension \(d\ge2\) under Ivrii's nonperiodicity hypothesis.
-The two counts have the same boundary deficit relative to \(d-1\)
-copies and one copy of the scalar Dirichlet count, respectively. In units of the boundary Weyl density the
-deficit is \(\omega_{d-1}/(d\omega_d)\), where \(\omega_j\) is the volume
-of the unit \(j\)-ball. We express the counts by three boundary indices.
-A cancellation in the full relative one-form problem reduces the only
-sharp spectral input to the scalar Dirichlet law. Taking a Cayley
-transform before restricting the tangential polarizations allows each
-fixed trace moment to be tested along finitely many billiard chords.
-The periodic-set theorem of Peng and Wu then gives both formulas on
-every smooth bounded Euclidean domain.
+For a bounded smooth domain in \(\RR^d\), \(d\ge2\), satisfying
+Ivrii's nonperiodicity condition, we prove that the no-slip Stokes
+and clamped buckling counts at frequency \(R\) fall short of
+\(d-1\) copies and one copy of the Dirichlet count, respectively, by
+\[
+ \frac{\omega_{d-1}^2}{(2\pi)^{d-1}d\omega_d}
+ |\partial\Omega|R^{d-1}+o(R^{d-1}),
+\]
+where \(\omega_j\) is the volume of the unit \(j\)-ball.
+The periodic-set theorem of Peng and Wu removes the dynamical
+condition. Both cutoff conventions are allowed.
+For zero-trace \(k\)-forms, \(1\le k<d\), the deficit is
+multiplied by \(\binom{d-2}{k-1}\), relative to
+\(\binom{d-1}{k-1}\) Dirichlet copies for closed forms and
+\(\binom{d-1}{k}\) for co-closed forms. The proof takes a Cayley transform on all
+boundary polarizations before imposing the constraint, so each
+fixed trace moment can be tested along finitely many billiard chords.
+On the unit ball in dimension \(d\ge3\), the Stokes deficit minus
+the buckling deficit is the Dirichlet count on the unit ball in
+dimension \(d-2\) or that count minus one.
 \end{abstract}
 
 \section{The two counting functions}\label{sec:intro}
@@ -137,22 +144,76 @@ Suppose that \(\Omega\) satisfies \np. As \(R\to\infty\),
 Both formulas hold also for the convention \(\sqrt z\le R\).
 \end{theorem}
 
-\begin{corollary}[Smooth Euclidean domains]\label{cor:all}
+\begin{corollary}[Smooth Euclidean domains, using {\cite[Theorem~A]{PW}}]\label{cor:all}
 Equations \eqref{eq:mainst} and \eqref{eq:mainb} hold for every bounded
 \(C^\infty\) domain in \(\RR^d\), \(d\ge2\), without a dynamical
 hypothesis, for either cutoff convention.
 \end{corollary}
 \begin{proof}
-Theorem~A of Peng and Wu~\cite{PW} gives measure zero on the collision
-section for all regular periodic states, including all multiples of the
-least period. Its itineraries have transverse first contacts with no
-intervening boundary touch. This is precisely \np, so
-Theorem~\ref{thm:main} applies. For a finite disjoint union one adds
-the individual counts.
+Theorem~A of Peng and Wu~\cite{PW} applies in every dimension
+\(d\ge2\) without a convexity or boundary connectedness assumption.
+Its regular itineraries have transverse first contacts with no
+intervening boundary touch. The nullity on the collision section
+includes every multiple of the least period, precisely as in
+\np. Apply Theorem~\ref{thm:main} and add the counts for disjoint
+components if necessary.
 \end{proof}
-The periodic-set result cited here is a preprint. Its use is confined to
-Corollary~\ref{cor:all}. Under \np\ the only two-term asymptotic used
-in the proof is Ivrii's classical scalar Dirichlet theorem.
+We use \cite{PW} only to remove \np. Under \np\ the only two-term
+asymptotic we use is Ivrii's scalar Dirichlet theorem.
+
+\subsection{Two complementary constraints}
+
+A no-slip velocity is a co-closed one-form with zero full trace.
+The gradient of a clamped displacement is a closed one-form with
+the same trace. At an interior covector \(\xi\ne0\) the constraints select
+complementary polarizations, perpendicular and parallel to \(\xi\). At the boundary they have the
+same number of channels with a non-Dirichlet phase.
+
+For \(1\le k\le d-1\), let \(N_k^\delta\) and \(N_k^{\dd}\) count
+the frequencies for the quotient \(\norm{\nabla u}^2/\norm{u}^2\)
+on \(H^1_0(\Omega;\Lambda^k\CC^d)\) subject to \(\delta u=0\)
+and \(\dd u=0\), respectively. Here \(\dd\) is exterior differentiation
+and \(\delta\) its formal adjoint. Put
+\[
+ r_k=\binom{d-1}{k},\qquad c_k=\binom{d-2}{k-1},\qquad
+ A_Y(R)=a_m S R^m .
+\]
+\begin{theorem}\label{thm:forms}
+Under \np, for every \(1\le k\le d-1\) and either cutoff,
+\begin{align}
+ N_k^\delta(R)&=r_k N_D(R)-c_k b_d A_Y(R)+o(R^m),\label{eq:coclosed}\\
+ N_k^{\dd}(R)&=r_{k-1} N_D(R)-c_k b_d A_Y(R)+o(R^m).\label{eq:closedforms}
+\end{align}
+By \cite[Theorem~A]{PW} these formulas hold on every bounded smooth
+Euclidean domain.
+\end{theorem}
+
+In dimension four, for instance, the two constraints on two-forms
+each leave three bulk polarizations and cost two copies of the
+boundary deficit. The proof in Section~\ref{sec:degrees} identifies
+\(c_k\) as the rank of the co-closed normal data at a nonzero
+tangential covector. For comparison, the fourth-order buckling pencil
+on unrestricted forms in \cite[Proposition~3.1]{Forms} separates
+componentwise on Euclidean domains.
+
+For \(k=1\) we have \(N_1^\delta=N_{\St}\) and, at every cutoff,
+\begin{equation}
+ 0\le N_1^{\dd}-N_{\buck}\le
+ \#\{\text{bounded components of }\RR^d\setminus\overline\Omega\}.
+ \label{eq:holes}
+\end{equation}
+Indeed the zero extension of a closed \(H^1_0\) one-form is closed
+distributionally on \(\RR^d\). It is the gradient of an \(H^2_{\rm loc}\)
+potential, by the Poincar\'e lemma for distributions (or mollification
+on concentric balls and normalization of the means). Normalize the
+constant on the unbounded complementary component to zero. Requiring
+zero on each bounded component imposes at most one linear condition
+per component and leaves exactly the gradients of \(H^2_0(\Omega)\)
+by the two-trace theorem. On this subspace
+\(\norm{\nabla\dd w}^2=\norm{\Delta w}^2\) by zero extension and
+Plancherel. Min--max gives \eqref{eq:holes}. We give the direct
+buckling proof as well, since it computes its index exactly and
+explains the cancellation for Stokes.
 
 \subsection{Earlier results and the boundary term}
 
@@ -175,16 +236,17 @@ terms of scalar boundary problems and obtained the remainder
 \(O(R^{d-1})\) after the volume term. This is the size of the entire
 correction in \eqref{eq:mainst}. A related comparison is with the
 Dirichlet elasticity coefficient of Capoferri, Friedlander, Levitin
-and Vassiliev~\cite{CFLV}. Passing from a compressible system to a
-constraint in a sharp counting law would require control of the
-remainder as the longitudinal speed tends to infinity.
+and Vassiliev~\cite[Theorem~1.8, (1.27)]{CFLV}. At unit shear speed, as the longitudinal speed tends to infinity, the phase in
+their integral tends to \(\arctan\sqrt{t^{-2}-1}=\arccos t\).
+This recovers our coefficient by dominated convergence. Passing to
+the limit in the sharp count would also require a uniform remainder.
 
 For buckling, the theory of linear pencils includes the remainder
 estimates of Kozlov~\cite{K83,K84}. A second formulation uses the
 positive spectrum of the Krein--von Neumann Laplacian. For this
 connection see Grubb~\cite{G83} and Ashbaugh, Gesztesy, Mitrea and
 Teschl~\cite{AGMT}. In frequency units the application of Kozlov's
-estimate in \cite[Section~8]{AGMT} gives an \(O(R^{d-1/2})\)
+estimate in \cite[Theorem~8.2]{AGMT} gives an \(O(R^{d-1/2})\)
 remainder for the positive count in their domain class.
 The role of the harmonic kernel is explained in
 Section~\ref{sec:forms}. Grubb's later estimate
@@ -201,9 +263,17 @@ Luzzini, Provenzano and Stubbe~\cite{BLPS} in their \href{https://arxiv.org/pdf/
 on the buckling count. With their eigenvalue variable equal to \(R^2\),
 Corollary~\ref{cor:all} gives the conjectured formula for smooth domains
 in dimensions \(d\ge2\). For balls the coefficient occurs already in
-\cite[Section~10]{AGMT} and the two-term law is proved in
-\cite[Section~3]{BLPS}. We return to the ball as a check on the
+\cite[Proposition~10.1]{AGMT} and the two-term law is proved in
+\cite[Theorem~1.3]{BLPS}. We use neither ball remainder. We return to the ball as a check on the
 polarization multiplicities in Section~\ref{sec:balls}.
+There we also find that the difference between the two deficits
+on the unit ball in \(d\ge3\) agrees, to within one eigenvalue,
+with the Dirichlet count on the unit ball in dimension \(d-2\).
+Our contribution
+is the common reduction and the unsmoothed count for general smooth
+domains under \np. In \eqref{eq:mainst} the factor \(d-1\) counts
+Dirichlet polarizations. The additional deficit \(b_d\) enters only
+once, just as in \eqref{eq:mainb}.
 
 There is a discrepancy with the heat trace literature. Integrating
 \eqref{eq:mainst} against \(2tR e^{-tR^2}\,\dd R\) gives, for the
@@ -237,7 +307,7 @@ compact operator on scalar boundary data. Write \(M_{\B}\) and
 \(M_{\Sg}\) for these two responses. The unrestricted vector problem
 appears at first to require a sharp Weyl law on co-closed forms.
 
-A third restriction avoids that problem. Allow arbitrary divergence
+To eliminate this count, we make a third restriction. Allow arbitrary divergence
 in the relative one-form space, and impose zero normal trace again.
 The resulting operator is a direct sum of \(d\) scalar Dirichlet
 Laplacians. The full response \(M_{\F}\) is exactly
@@ -291,24 +361,25 @@ first hit contributes a whole interval of positive length to that
 set. Formula~\eqref{eq:flux} proves that these departures are null,
 and invariance gives the same conclusion for any finite iterate.
 
-There is also almost surely no accumulation of hits in bounded time.
-For each \(j\ge1\) map an interior state with \(j\) regular hits by
-time \(T\) to its outgoing state at hit \(j\) and the elapsed time.
-By \eqref{eq:flux} and invariance each map preserves volume. In flight
-coordinates the time coordinate is translated by the sum of the
-preceding flight lengths, with a possible reversal of sign.
-The images for distinct \(j\) are disjoint up to endpoints, since
-backwards flight for the specified time recovers both the initial
-state and \(j\). Hence the integral of the number of hits by \(T\)
-is at most \(T\omega_m S\). Apply this also backwards and take integer
-\(T\). Almost every trajectory therefore has only regular finite
-itineraries on compact time intervals. Suspending the fixed sets in
+After removing all singular iterates in both directions, the collision
+map is invertible and measure preserving on a space of finite measure.
+By recurrence, almost every state in \(\{\ell\ge 1/j\}\) returns
+there infinitely often in both directions. The union over \(j\)
+covers the regular section. Thus the sums of flight times diverge
+almost surely in both directions. By \eqref{eq:flux} the same holds
+from almost every interior state, so collisions do not accumulate
+in finite time there. Suspending the fixed sets in
 \np\ by \eqref{eq:flux} shows that the periodic flow states are null.
 Conversely a regular periodic section state sweeps out a positive
 length of periodic flow states.
 
-We may now use the scalar Dirichlet theorem of Ivrii~\cite{Iv}
-(see also \cite[Theorem~1.6.1]{SV}) in the form
+These are the transverse, locally finite billiards used in
+Ivrii's scalar Dirichlet theorem \cite[pp.~98--99, condition~\((-)\)]{Iv}.
+For the symbol \(|\xi|^2\) at energy one, Hamiltonian time differs
+from unit-speed time by a constant factor, the energy measure is
+half the unit cosphere measure and the interior subprincipal symbol
+vanishes. Thus the periodic-set condition in
+\cite[Theorem~7.4.14]{IvBook} holds and the Dirichlet law reads
 \begin{equation}
  N_D(R)=a_d V R^d-\tfrac14 a_m S R^m+o(R^m).
  \label{eq:dirichlet}
@@ -319,8 +390,8 @@ in Section~\ref{sec:moments}.
 \subsection{Form spaces}
 
 Set \(A=-\Delta_D\). Identify vectors and one-forms by the Euclidean
-metric. We write \(\dd\) for exterior differentiation and \(\delta\)
-for its formal adjoint, so \(\delta u=-\diver u\) on one-forms. Inner
+metric. Thus
+\(\delta u=-\diver u\) on one-forms. Inner
 products are linear in their first variable. Let \(H\) be the full
 relative Hodge Laplacian on one-forms, defined by the form
 \[
@@ -517,7 +588,9 @@ pairings on smooth data. For the latter use the Green identities
  \ip{\delta u}{\delta w}
     &=\ip{\dd\delta u}{w}-\ip{\delta u}{w_\nu}_Y .
 \end{align*}
-All boundary pairings use surface measure. Write \(\dd_Y\) for
+All boundary pairings use surface measure. Compactness on boundary
+\(L^2\) applies to the responses \(M_j\). The individual maps
+\(D_z,J_z\) enter here on smooth data. Write \(\dd_Y\) for
 exterior differentiation on \(Y\) and put \(B=h\dd_Y\) on scalars.
 
 \begin{proposition}\label{prop:rows}
@@ -778,27 +851,15 @@ It suffices to prove \eqref{eq:tail} for \(\B,\Sg\) and add.
 For \(M_*=\Gamma Q_*^{-1}\Gamma^*\), the quadratic form is
 \(\norm{\Gamma^*e}_{X^*}^2\) in the reference norm. In row \(\B\)
 an \(H^{1/2}\) normal derivative can be lifted with zero value and
-bounded \(H^2\) norm. In row \(\Sg\) we only need to lift
-\(g\in H^{1/2}(Y)\) of mean zero on \emph{each boundary component}.
-Indeed \(E\) annihilates the component constants and subtracting
-the component means is bounded on \(H^{1/2}\).
-
-For such \(g\) put \(F=-\dd_Y L_0^{-1}g\), interpreted as a tangent
-field. Then \(\diver_Y F=g\) and
-\(\norm{F}_{H^{3/2}}\le C\norm{g}_{H^{1/2}}\). Lift a skew tensor
-\(K\) with \(K|_Y=\nu\otimes F-F\otimes\nu\). In an orthonormal
-tangent frame,
-\[
- \nu\cdot\sum_a(\nabla_{e_a}K)e_a=\diver_Y F,\qquad
- \nu\cdot(\partial_\nu K)\nu=0 .
-\]
-For the first identity derivatives of \(\nu\) drop out by
-orthogonality, and the second uses skew symmetry. Let \(a\) be
-minus the tangential projection of the sum in the first identity.
-Prescribe \(\partial_\nu K=a\otimes\nu-\nu\otimes a\).
-The two-trace extension followed by antisymmetrization bounds the
-\(H^2\) norm by \(C\norm{g}_{H^{1/2}}\). Thus \(\diver K\) is
-solenoidal, has tangential trace zero and normal trace \(g\).
+bounded \(H^2\) norm. In row \(\Sg\) take \(g\in H^{1/2}(Y)\)
+of mean zero on each boundary component. Lift \(g\nu\) to an
+\(H^1\) field. Its divergence has mean zero on each domain
+component by the flux formula. Subtract the zero-trace right
+inverse of that divergence constructed in Section~\ref{sec:forms}.
+This gives a solenoidal lift with \(H^1\) norm at most
+\(C\norm{g}_{H^{1/2}}\). These tests suffice, since \(E\)
+annihilates the boundary component constants and subtracting the
+component means is bounded on \(H^{1/2}\).
 Duality now gives \(\ip{M_*e}{e}_Y\ge c\norm{e}_{H^{-1/2}}^2\)
 in both rows.
 
@@ -949,10 +1010,11 @@ Both are unitary. For a unitary \(V_0\) put
 \(\Phi(V_0)=\sum_{v\in\spec V_0}\arg(1-v)\), with multiplicities,
 principal arguments and value zero at \(v=1\). Then
 \begin{equation}
- \left|\pi n_-(H_D)-\Tr\arg(D+\ii\Id)-\Phi(UR_D)+\Phi(U)\right|
-       \le\pi\dim\ker(\Id-UR_D).
+ \pi\left(n_-(H_D)+\tfrac12\dim\ker H_D\right)
+   =\Tr\arg(D+\ii\Id)+\Phi(UR_D)-\Phi(U).
  \label{eq:phase}
 \end{equation}
+Moreover \(\dim\ker H_D=\dim\ker(\Id-UR_D)\).
 \end{lemma}
 \begin{proof}
 On \(\operatorname{ran}L\), \(R_D\) is unitarily equivalent to the
@@ -980,21 +1042,22 @@ sums of arguments agree at \(r=0\) after including
 \(\Tr\arg(D+\ii\Id)\). Their difference stays in \(2\pi\mathbb Z\)
 and hence stays zero.
 
-As \(r\uparrow1\), \(G_r\to G\). Each negative eigenvalue of \(H_D\)
-contributes \(\pi\) in the limit and each positive one contributes
-zero. Each zero costs at most \(\pi\), while a factor \(1-r\) has
-zero argument. To identify the nullity, set
+For \(x=1-r\downarrow0\), scalar differentiation on a \(U\)-eigenbasis
+gives
 \[
- A'=2\ii(\Id-U)^{-1}UL(D+\ii\Id)^{-1},\qquad B'=L^*.
+ H(1-x)=H_D+\ii x C+O(x^2),\qquad
+ C=\tfrac12 L^*(\Id+G^2)L\ge\tfrac12\Id .
 \]
-Then \(\Id-UR_D=(\Id-U)(\Id+A'B')\) and
-\[
- \Id+B'A'=\Id+(L^*GL-\ii\Id)(D+\ii\Id)^{-1}
-          =H_D(D+\ii\Id)^{-1}.
-\]
-The maps \(B'\) and \(-A'\) identify the kernels of
-\(\Id+A'B'\) and \(\Id+B'A'\) inversely. This proves
-\eqref{eq:phase}.
+For a normalized eigenvector whose eigenvalue tends to zero,
+projection of its equation onto \((\ker H_D)^\perp\) shows that
+its component there is \(O(x)\), since \(H_D\) is invertible on
+that subspace. Taking the inner product with the eigenvector gives
+real part \(O(x^2)\) and imaginary part at least \(x/2-O(x^2)\).
+Each such eigenvalue therefore has modulus comparable to \(x\)
+and argument tending to \(\pi/2\). The others contribute \(\pi\)
+or zero according to their limiting sign. Since \(1-r\) has zero
+argument, this proves \eqref{eq:phase}. Comparing orders of vanishing
+in the determinant identity gives the nullity assertion as well.
 \end{proof}
 
 In the vector row it is \(G_{\Sg}\) on all tangential one-forms
@@ -1069,8 +1132,9 @@ preserves packet location in each row of \eqref{eq:table}, including
 the scalar and vector mixing in \(K(D+\ii\Id)^{-1}K^*\).
 
 \begin{proposition}\label{prop:flight}
-For each row in \eqref{eq:table}, let \(\Pi\) be its band projector.
-The unitary \(U\) of \eqref{eq:unitaries} carries a projected packet
+Fix the regular chord above, and let \(h\downarrow0\) with
+\(h^{-1}\) admissible. In each row of \eqref{eq:table}, write
+\(\Pi\) for the band projector. The unitary \(U\) of \eqref{eq:unitaries} carries a projected packet
 at \((x_0,\eta_0)\) to a projected packet at
 \((x_1,\eta_1)=\calB(x_0,\eta_0)\), up to \(o(1)\) in \(L^2\).
 The same holds for \(UR_D\) with \(D=D_\pm\).
@@ -1122,8 +1186,9 @@ to the endpoint patches. Admissibility and elliptic regularity
 show that the exact boundary solution with trace \(F\) differs
 from the cut wave by \(\rap\) in all fixed Sobolev norms.
 
-We need strong localization of this actual trace before applying
-the boundary operator. In an endpoint chart, \(X=X(y)\) has
+The boundary map can amplify an \(o(1)\) error at
+a nearby pole. We therefore localize the actual two-ended trace
+to all orders before replacing it by its limiting profiles. In an endpoint chart, \(X=X(y)\) has
 invertible differential at zero by transversality, and
 \(\tau(y)=\tau_j+\eta_j\cdot y+O(|y|^2)\), with
 \(\tau_0=0,\tau_1=\ell\). Shrink the patch so that
@@ -1340,32 +1405,326 @@ frequencies. This proves both cutoff conventions everywhere, including
 at multiple eigenvalues.
 \end{proof}
 
-\section{Two checks from exact spectra}\label{sec:balls}
+\section{Closed and co-closed forms}\label{sec:degrees}
 
-Here we compute the deficits independently of the boundary operators.
-Let \(n_\ell(R)\) count the positive zeros of \(J_{\ell+(d-2)/2}\)
-below \(R\). A zero \(k\) corresponds to the eigenvalue \(k^2\).
-For buckling in angular degree \(\ell\), solving first for
-\(-\Delta w\) gives the two regular radial columns
-\(r^\ell\) and \(r^{-\alpha}J_{\ell+\alpha}(kr)\),
-\(\alpha=(d-2)/2\). At \(r=1\) the clamped determinant is
+We prove Theorem~\ref{thm:forms}. The new issue is that the normal
+trace now has a differential constraint of its own. The full response
+has to see all boundary forms, whereas the co-closed response sees
+only their co-closed part. We first identify the two trace spaces,
+then compute their indices using the same chord.
+
+\subsection{The relative counts in consecutive degrees}
+
+Write \(u_T\) for the pullback to \(Y\) and \(u_\nu\) for the
+pullback of \(\iota_\nu u\). For each degree \(k\), let \(H_k\)
+be the relative Laplacian, with form
+\(\mathfrak h_k[u]=\norm{\dd u}^2+\norm{\delta u}^2\) on
+\(X_k=\{u\in H^1:u_T=0\}\). In particular \(H_0=A\).
+We use the same integral expression for the polarized pairing
+\(\mathfrak h_k(u,v)\) on all of \(H^1\). Only its restriction
+to \(X_k\) defines the relative operator.
+With \(\delta_Y=\dd_Y^*\), the two traces satisfy
+\begin{equation}
+ (\delta u)_\nu=-\delta_Y u_\nu,\qquad
+ (\delta u)_T=\delta_Y u_T+\partial_r u_\nu-\mathcal S u_\nu ,
+ \label{eq:formtraces}
+\end{equation}
+using inward distance and parallel transport as in \eqref{eq:normal}.
+In a principal frame \(e_a\) with \(\nabla_{e_a}\nu=\kappa_a e_a\),
+\(\mathcal S=\sum_a\kappa_a\iota_{e_a}(e_a^\flat\wedge\,\cdot\,)\).
+Indeed, substitute \(u=u_T+\nu^\flat\wedge u_\nu\) at the boundary
+in \(\delta=-\sum_i\iota_{e_i}\nabla_{e_i}\), including the normal
+in the sum. The curvature terms in the first row contain
+\(\iota_{e_a}^2=0\), and differentiating \(\nu^\flat\) gives the
+last term of the second row. The first identity for co-closed
+\(H^1\) forms follows also by testing Green's formula against
+\(\dd\) of an arbitrary smooth form.
+
+Thus \(\mathfrak h_k[u]=\norm{\nabla u}^2+
+\ip{\mathcal S u_\nu}{u_\nu}_Y\) on \(X_k\), by integration by
+parts. The operator acts by the component Laplacian with rows
+\(u_T=0,\ (\delta u)_T=0\). These are again Dirichlet and Robin
+rows, so the form estimates, compactness and polynomial solution
+bounds of Section~\ref{sec:forms} apply. In this section impose the
+admissibility gaps for all \(H_k\) and all constrained counts
+as well. This finite enlargement costs \(O(R^{-3})\) in length
+by the same comparison.
+
+Let \(I_k\) count \(H_k\) below \(z\), \(Z_k\) its co-closed part,
+both including the kernel of dimension \(b_k^{\rm rel}\).
+For a positive relative eigenform \(u\) of eigenvalue \(\mu\),
+\(\delta u\) is a co-closed relative eigenform of degree \(k-1\)
+or zero. Conversely, \(\dd/\sqrt\mu\) maps that lower co-closed
+eigenspace isometrically into the relative eigenspace in degree \(k\),
+since \((\dd u)_T=\dd_Yu_T\) and \(\delta\dd u=\mu u\) on the
+lower space. The splitting off of \(\mu^{-1}\dd\delta u\) gives
+\begin{equation}
+ I_k=Z_k+Z_{k-1}-b_{k-1}^{\rm rel},\qquad Z_0=N_D .
+ \label{eq:rec}
+\end{equation}
+The splitting converges in the form norm. Its co-closed summand
+is all of \(X_k\cap\ker\delta\) by integration against relative
+forms of degree \(k-1\).
+
+Use the trace \(u_\nu\) and shifted form \(\mathfrak h_k-z\norm{u}^2\)
+on \(X_k\) and on \(X_k\cap\ker\delta\). Denote the responses by
+\(F_k\) and \(S_k\), respectively. By Lemma~\ref{lem:index},
+\begin{equation}
+ I_k=\binom dk N_D+n_-(F_k),\qquad
+ N_k^\delta=Z_k-n_-(S_k).
+ \label{eq:fk}
+\end{equation}
+The first identity uses the full zero trace in Cartesian components.
+By \eqref{eq:formtraces} we may take \(S_k\) on
+\(\ker\delta_Y\) in degree \(p=k-1\). On its orthogonal complement
+the response vanishes.
+
+\subsection{The boundary identities}
+
+Let \(J_{j,z}f=(\dd a)_\nu\), where \((-\Delta-z)a=0\) in degree
+\(j\), \(a_T=f\), \((\delta a)_T=0\). We have \(\delta a=0\)
+by the relative equation in degree \(j-1\), with the condition
+void in degree zero. This notation includes \(J_{0,z}=D_z\)
+and \(J_{1,z}=J_z\). At \(z=0\) it is the map studied in
+\cite{Karp}. Indeed, after lifting the boundary rows, the forcing
+in the homogeneous problem is orthogonal to the relative kernel
+by Green's formula, since its members are closed and co-closed
+with zero tangential trace. We take the solution perpendicular
+to this kernel. Then \(\delta a\) is relative harmonic and is
+orthogonal to all relative harmonic forms by integration by parts.
+The map \(J_{j,0}\) is independent of the choice of harmonic
+summand. All these maps have Hermitian pairings on smooth data.
+
+With \(B=h\dd_Y\) from degree \(p\) to \(k\), the analogues of
+\eqref{eq:mf} and \eqref{eq:ms} are
+\begin{align}
+ F_k/h&=-hJ_{p,z}-B^*(hJ_{k,z})B,\label{eq:formF}\\
+ S_k/h&=-hJ_{p,0}-B^*(hJ_{k,z})B.\label{eq:formS}
+\end{align}
+To see this, let \(u\) solve the full shifted form equation with
+normal load \(g\). Then \(-\delta u=a_z\), the preceding solution
+in degree \(p\) with \(f=g\), by the boundary row
+\(-(\delta u)_T=g\) and uniqueness. Write
+\(u=-h^2\dd a_z+v\). The co-closed Helmholtz field \(v\) has
+\(v_T=h^2\dd_Yg\), and \(zv_\nu=(\delta\dd v)_\nu
+=-\delta_Y J_{k,z}v_T\). This gives \eqref{eq:formF}.
+Now
 \[
- kJ'_{\ell+\alpha}(k)-(\ell+\alpha)J_{\ell+\alpha}(k)
-      =-kJ_{\ell+\alpha+1}(k).
+ u=h^2\dd(a_0-a_z)+(v-h^2\dd a_0).
 \]
-The harmonic column has value one, so the radial multiplicity at a
-positive root is one. Thus one replaces \(n_\ell\) by \(n_{\ell+1}\)
-in the angular Dirichlet sum, as in \cite{AGMT,BLPS}.
+Both terms have zero tangential trace. The first is orthogonal
+to the co-closed summand in mass and energy, since its potential
+has zero tangential trace and the term is closed. The second is
+co-closed. Taking its normal trace proves \eqref{eq:formS}.
 
-\subsection{The disk}
+\subsection{Coercivity and the static term}
 
-On \(B_1^2\) a solenoidal no-slip field is a rotated gradient
-\(\nabla^\perp w\). Its potential is constant on the circle with
-zero normal derivative. Subtract that constant to obtain
-\(w\in H^2_0\). Conversely every such \(w\) gives a no-slip field.
-The mass and energy correspond since
-\(\norm{D^2 w}^2=\norm{\Delta w}^2\) by zero extension and Fourier
-transformation. With angular multiplicities \(1,2,2,\ldots\), this
+In the full row take all degree-\(p\) boundary modes. In the
+co-closed row take the co-closed ones only. Write \(L_j\) for
+the boundary Hodge Laplacian in any degree. Away from its kernel
+the complementary co-closed and exact projections are
+\[
+ Q_j=\delta_Y\dd_Y L_j^{-1},\qquad E_j=\dd_Y\delta_Y L_j^{-1}.
+\]
+We use these symbols on positive bands only. The closed-manifold
+leading law gives rank factor \(\binom mj\) in degree \(j\), and
+\(\binom{m-1}{j}\) on its co-closed part. Indeed the positive exact
+count equals the positive co-closed count one degree lower by
+\(\dd_Y L_{j-1}^{-1/2}\), giving the second formula by subtraction.
+
+Lemma~\ref{lem:collar} applies in the splitting of degrees
+\(j,j-1\). In \eqref{eq:normal} the tangential principal symbol
+is still scalar and \eqref{eq:formtraces} replaces \(H_Y\) by the
+smooth endomorphism \(\mathcal S\) and \(\diver_Y f\) by
+\(-\delta_Y f\). The commutator and trace bounds are unchanged.
+Thus the high output from band data in \eqref{eq:formF}--\eqref{eq:formS}
+is rapidly small in \(H^{1/2}\), also at zero energy using the
+fixed inverse off the kernel.
+
+For coercivity of the reference form the full trace has an ordinary
+\(H^1\) lift. A co-closed \(H^{1/2}\) datum \(g\) orthogonal to
+boundary harmonic forms can be lifted by \(u=\delta K\), where
+\(K\) has degree \(k+1\). Set
+\[
+ K_T=0,\qquad K_\nu=-\dd_Y L_p^{-1}g,\qquad
+ \partial_r K_\nu=\mathcal S K_\nu
+ \quad\text{at }r=0 .
+\]
+Use zero normal derivative for the tangential part in the parallel
+splitting. The two-trace extension has \(H^2\) norm bounded by
+\(C\norm{g}_{H^{1/2}}\). Equation~\eqref{eq:formtraces} gives
+\(u_T=0,\ u_\nu=g\), and \(\delta^2=0\). Such tests suffice against
+the high co-closed space, since the projections are contractions in
+the spectral Sobolev norms. Comparing the weights
+\(1/(\mu-z)\) and \(1/(\mu+1)\) and estimating the low eigenfunctions
+by the collar lemma as in Proposition~\ref{prop:tail} gives
+\eqref{eq:tailbound} on the respective spaces. The omitted rank
+is bounded by the full degree-\(p\) omitted rank.
+
+On the co-closed band with projection \(P^c\) we need
+\begin{equation}
+ P^c hJ_{p,0}P^c=t+O_\eps(h),\qquad t=h\sqrt{L_p}.
+ \label{eq:staticforms}
+\end{equation}
+For unit \(g=P^c g\) take the purely tangential product extension
+\(w=\chi(r)e^{-r\sqrt{L_p}}g\) in the parallel splitting.
+It is co-closed in the product metric. The product Hodge energy is
+\(\ip{\sqrt{L_p}g}{g}_Y\) up to rapid errors, and its polarized
+pairing against \(b\in X_p\) is \(O(h^\infty)\norm b_{H^1}\)
+by the product equation and boundary rows. The spectral gap in the
+band gives
+\[
+ \norm{w}=O_\eps(\sqrt h),\quad
+ \norm{\nabla w}=O_\eps(h^{-1/2}),\quad
+ \norm{r\nabla w}=O_\eps(\sqrt h),\quad
+ \int \norm{\nabla w(r)}_{L^2(Y)}\,\dd r=O_\eps(1).
+\]
+The last bound follows by integrating \(C_\eps h^{-1}e^{-\eps r/h}\).
+In the energy difference, coefficients of products of two first
+derivatives are \(O(r)\), and all lower coefficients are bounded.
+Thus the energy of \(w\) changes by \(O_\eps(1)\), and
+\(\left|\mathfrak h_p(w,b)\right|\le C_\eps\norm b_{H^1}\).
+For terms with one derivative on \(w\) and none on \(b\), use the
+last estimate and \(\sup_r\norm{b(r)}_{L^2(Y)}\le C\norm b_{H^1}\).
+Subtract the relative kernel projection from \(w-a_0\) and test with
+the result. Coercivity on the kernel complement and
+\(\mathfrak h_p(a_0,b)=0\) give \(\mathfrak h_p[w-a_0]=O_\eps(1)\).
+This energy is exactly \(\mathfrak h_p[w]-\ip{J_{p,0}g}{g}_Y\),
+which proves \eqref{eq:staticforms}.
+
+\subsection{Polarizations and the two index limits}
+
+Use the entire degree-\(j\) boundary band \(\mathcal V_j\) with
+projection \(\Pi_j\) and put
+\[
+ W_j=s Q_j+s^{-1} E_j,\qquad
+ G_j=W_j^{-1/2}\Pi_j(-hJ_{j,z})\Pi_j W_j^{-1/2}.
+\]
+Here and below \(t,s\) act in the indicated degree. Put
+\(J=\dd_Y L_p^{-1/2}:Q_p\mathcal V_p\to\mathcal V_k\).
+This is an isometry onto \(E_k\mathcal V_k\).
+In \eqref{eq:formS} the compression is therefore exactly of the
+form \eqref{eq:cs}, with \(A_0\) as in \eqref{eq:staticforms}.
+In \eqref{eq:formF} the isometry for the full row is
+\[
+ Kf=\big((sQ_p+E_p)f,\;Bf\big)\in\mathcal V_p\oplus\mathcal V_k .
+\]
+Indeed \(B^*B=t^2 Q_p\), \(W_p^{1/2}=s^{-1/2}(sQ_p+E_p)\)
+and \(W_k^{1/2}B=s^{-1/2}B\). Thus \eqref{eq:fullcong} holds
+with \(G_p\oplus G_k\). The two rows have the same \(\alpha,\beta\)
+as \(\Sg,\F\) in \eqref{eq:table}. Their compressed spaces now
+have respective rank factors \(c_k\) and \(\binom mp\).
+
+We check propagation on the full bands. The symbol of \(E_j\)
+on a packet is \(\eta\wedge\iota_{\eta^\sharp}/|\eta|^2\)
+by \eqref{eq:packetlocal}. For \eqref{eq:wave} in degree \(j\),
+use the exterior power of the orthogonal projection onto
+\(p^\perp\), with \(p\) here the wave direction in that formula.
+It forces contraction by the direction to vanish, so the wave
+is co-closed. At an endpoint write its leading amplitude as
+\(a=f+\nu^\flat\wedge g\), with tangential \(f,g\). Since
+\(\iota_v a=0\), we have \(g=-\iota_{\eta^\sharp} f/c\),
+\(c=\nu\cdot v\ne0\). This gives both bijectivity of the
+tangential projection on transverse amplitudes and the action
+\[
+ -\ii(\iota_\nu(v^\flat\wedge a))_T
+   =-\ii\left(c f+c^{-1}\eta\wedge\iota_{\eta^\sharp}f\right).
+\]
+The two signs of \(c\) give \(+\ii W_j\) and \(-\ii W_j\)
+as in \eqref{eq:amplitudes}. The projection multiplier in the wave
+is polynomial in the direction, so the Schwartz bounds and the
+strong localization \eqref{eq:actual} hold in each component.
+This proves the same two endpoint relations for the full \(G_j\).
+The local factors \(R_D\) preserve the packet location since their
+entries use only the displayed projections, \(B,B^*\) and band
+multipliers. In particular, the frame in \eqref{eq:window} is
+still taken on whole bundles, even for the co-closed compression.
+
+It follows from Propositions~\ref{prop:flight} and~\ref{prop:trace}
+with these amplitudes that \eqref{eq:arcbound} holds for both
+rows. In the remaining trace of \eqref{eq:phase} the rank is that
+of the compressed space. Applying \eqref{eq:squeeze} and
+\eqref{eq:beta} gives
+\[
+ n_-(S_k)=c_k(\tfrac12+b_d) A_Y(R)+o(R^m),\qquad
+ n_-(F_k)=\tfrac12\binom m{k-1} A_Y(R)+o(R^m).
+\]
+Equations \eqref{eq:rec} and \eqref{eq:fk} now give by induction
+\(Z_k=r_k N_D+\tfrac12 c_k A_Y(R)+o(R^m)\), since
+\(r_k+r_{k-1}=\binom dk\) and
+\(c_k+c_{k-1}=\binom m{k-1}\) with \(c_0=0\).
+The fixed kernel dimensions disappear at this scale.
+Subtracting \(n_-(S_k)\) proves \eqref{eq:coclosed} on the enlarged
+admissible set. Substitute \eqref{eq:dirichlet} before squeezing
+each count as in Section~\ref{sec:moments}. Finally the Euclidean
+Hodge star preserves the full zero trace and energy, and takes
+closed \(k\)-forms to co-closed \((d-k)\)-forms. Since
+\(r_{d-k}=r_{k-1}\) and \(c_{d-k}=c_k\), this proves
+\eqref{eq:closedforms} and completes the proof of
+Theorem~\ref{thm:forms}.
+
+\section{The remaining difference on balls}\label{sec:balls}
+
+Theorem~\ref{thm:main} cancels the boundary terms in the difference
+\[
+ \mathcal D_d(R)=(d-2)N_D(R)+N_{\buck}(R)-N_{\St}(R).
+\]
+On balls, the angular sums of Wu and Peng~\cite[(25), (26), (28)]{WP}
+already give the two deficits. We derive the sums by separation of
+variables and identify their difference by lowering the dimension
+twice. Write \(N_D^{(j)}\) for the Dirichlet count on \(B_1^j\),
+with \(B_1^1=(-1,1)\), and \(\mathcal Z_\nu(R)\) for the count
+of positive zeros of \(J_\nu\) with the chosen cutoff.
+
+\begin{theorem}\label{thm:ball}
+On \(B_1^d\), \(d\ge3\), for every \(R>0\) and either common
+cutoff convention,
+\begin{equation}
+ N_D^{(d-2)}(R)-\mathcal D_d(R)
+   = \mathcal Z_{(d-4)/2}(R)-\mathcal Z_{d/2}(R)\ \in\{0,1\}.
+ \label{eq:dimensiondrop}
+\end{equation}
+In particular \(\mathcal D_d(R)=a_{d-2}\omega_{d-2}R^{d-2}
++o(R^{d-2})\), and for \(d\ge4\) it has the same two leading
+terms as the Dirichlet count in dimension \(d-2\).
+\end{theorem}
+
+\subsection{Buckling and the disk}
+
+Put \(\alpha=(d-2)/2\) and \(n_j=\mathcal Z_{j+\alpha}(R)\). Let
+\(g_j^{(d)}=\dim\mathcal H_j^{(d)}\), where \(\mathcal H_j^{(d)}\)
+consists of homogeneous harmonic polynomials of degree \(j\) in
+\(d\) variables. We use \(g_{-1}^{(d)}=0\). The harmonic decomposition
+of polynomials gives
+\begin{equation}
+ \sum_{j\ge0}g_j^{(d)}x^j=\frac{1-x^2}{(1-x)^d}.
+ \label{eq:series}
+\end{equation}
+This includes \(d=1\), with only the constant and linear modes.
+From now on \(k\) denotes a positive frequency, with eigenvalue \(k^2\).
+For buckling in angular degree \(j\), solving first for \(-\Delta w\)
+gives the regular radial columns \(r^j\) and
+\(r^{-\alpha}J_{j+\alpha}(kr)\). At \(r=1\) their clamped
+determinant is
+\[
+ kJ'_{j+\alpha}(k)-(j+\alpha)J_{j+\alpha}(k)
+      =-kJ_{j+\alpha+1}(k).
+\]
+The harmonic column has value one, so the radial multiplicity at
+a positive root is one. Thus, as in \cite{AGMT,BLPS},
+\begin{equation}
+ N_D^{(d)}=\sum_{j\ge0}g_j^{(d)}n_j,\qquad
+ N_{\buck}=\sum_{j\ge0}g_j^{(d)}n_{j+1}.
+ \label{eq:shift}
+\end{equation}
+For \(d=1\) we use only the first formula, the cosine and sine
+sequences.
+
+On \(B_1^2\) rotation by a right angle identifies the two
+constraints in \eqref{eq:coclosed}--\eqref{eq:closedforms}.
+By \eqref{eq:holes} every no-slip velocity is a rotated gradient
+of a clamped potential, with the same Rayleigh quotient.
+With angular multiplicities \(1,2,2,\ldots\), this
 gives the exact identity
 \begin{equation}
  N_D-N_{\St}=N_D-N_{\buck}=n_0+n_1=\frac{2R}{\pi}+O(1),
@@ -1383,121 +1742,185 @@ This follows by integrating the last expression in \eqref{eq:disk}
 and accounts for the discrepancy in \eqref{eq:heat}, also for
 planar buckling in \cite[Corollary~1.9]{LiuHeat}.
 
-The equality of the disk spectra uses the single boundary component.
-On a connected planar domain extend the velocity by zero and take a
-global stream function, possible since the rotated extension is
-distributionally curl free on the plane. After normalization on the
-unbounded complementary component, it is constant on each hole and
-has zero gradient there. Killing the hole constants costs at most
-one dimension per hole. In particular on an annulus
-\(0\le N_{\St}-N_{\buck}\le1\) at every cutoff.
+On a connected planar domain the same rotation and
+\eqref{eq:holes} bound \(N_{\St}-N_{\buck}\) between zero and
+the number of holes. On an annulus the difference is at most one.
 
-\subsection{The three-ball}
+\subsection{The Stokes multiplicities in all dimensions}
 
-Write \(j_\ell(x)=\sqrt{\pi/(2x)}J_{\ell+1/2}(x)\). We give the
-separation to track the lowest angular channel explicitly. See also
-Rummler and Thäter~\cite{RT} for the toroidal and poloidal expansion.
-The pressure is harmonic, so \(u=v+k^{-2}\nabla p\) with \(v\)
-solenoidal and Helmholtz. For a spherical harmonic \(Y_{\ell a}\)
-of degree \(\ell\ge1\), put
-\[
- T_{\ell a}=\curl\big(x\,j_\ell(kr)Y_{\ell a}\big),\qquad
- P_{\ell a}=\curl T_{\ell a}.
-\]
-Both solve the solenoidal Helmholtz equation, since the commutator
-of \(\Delta\) with multiplication by \(x\) gives a gradient.
-The toroidal trace is a rotated surface gradient times \(j_\ell(k)\)
-up to sign. The radial and surface-gradient components of the
-poloidal field have coefficients
-\(\ell(\ell+1)j_\ell(kr)/r\) and
-\((j_\ell(kr)+kr j'_\ell(kr))/r\), respectively, by the curl formula.
-At the boundary, adjoining the pressure column
-\(\nabla(r^\ell Y_{\ell a})\) gives the determinant
-\[
- \begin{vmatrix}
-  \ell(\ell+1)j_\ell(k)&\ell\\
-  j_\ell(k)+k j'_\ell(k)&1
- \end{vmatrix}
- =\ell\big(\ell j_\ell(k)-k j'_\ell(k)\big)
- =\ell k j_{\ell+1}(k).
-\]
-There is no solenoidal monopole by zero flux on smaller spheres,
-and a constant pressure has zero gradient. For completeness,
-\(x\cdot v\) is scalar Helmholtz by zero divergence. Its regular
-harmonic expansion is matched by the \(P_{\ell a}\), since
-\(x\cdot P_{\ell a}=\ell(\ell+1)j_\ell(kr)Y_{\ell a}\).
-The residual field on each sphere is tangent and surface divergence
-free, hence a sum of rotated surface gradients. There are no
-harmonic one-forms on \(S^2\). Each such angular field is obtained
-by infinitesimal rotations of \(Y_{\ell a}\), which commute with
-the scalar Laplacian, so regularity selects the radial factor
-\(j_\ell(kr)\). This proves completeness of the listed channels.
+Let \(d\ge3\) and abbreviate \(\mathcal H_j^{(d)}\) to
+\(\mathcal H_j\). To keep track of the pressure it helps to
+separate the Cartesian components first. On a fixed sphere the
+pressure gradient can cancel just one of the vector summands below.
 
-Consequently the positive zeros in order \(n+(d-2)/2\), \(n\ge1\),
-have the following multiplicities, with contributions added at
-coincidences.
+For \(j\ge1\) and \(H\in\mathcal H_{j-1}\) put
 \[
-\begin{array}{lcc}
- \toprule
- &\text{Buckling}&\text{Stokes}\\ \midrule
- B_1^2&2-\one_{\{n=1\}}&2-\one_{\{n=1\}}\\
- B_1^3&2n-1&(2n+1)+(2n-1)\one_{\{n\ge2\}}\\ \bottomrule
-\end{array}
+ X_j H=xH-\frac{|x|^2}{2j+d-4}\nabla H,\qquad
+ \mathcal T_j=\{P\in(\mathcal H_j)^d:x\cdot P=0\}.
 \]
-Since \(N_D=\sum_{\ell\ge0}(2\ell+1)n_\ell\) on the three-ball,
-the deficits there are
+We have the direct sum
 \begin{equation}
- N_D-N_{\buck}=n_0+2\sum_{\ell\ge1}n_\ell,\qquad
- 2N_D-N_{\St}=2\sum_{\ell\ge0}n_\ell+n_1.
+ (\mathcal H_j)^d
+  =\mathcal T_j\oplus\nabla\mathcal H_{j+1}
+       \oplus X_j\mathcal H_{j-1}.
+ \label{eq:splitball}
+\end{equation}
+Indeed \(X_jH\) is harmonic by the product rule. Contraction with
+\(x\) maps the last two summands isomorphically onto
+\(\mathcal H_{j+1}\) and \(|x|^2\mathcal H_{j-1}\), with factors
+\(j+1\) and \((j+d-3)/(2j+d-4)\). These exhaust the image,
+since \(\Delta(x\cdot P)=2\diver P\) is harmonic. For \(j=0\)
+only \(\nabla\mathcal H_1\) occurs and \(\mathcal T_0=\{0\}\).
+In particular
+\[
+ \dim\mathcal T_j=d g_j^{(d)}-g_{j+1}^{(d)}-g_{j-1}^{(d)}.
+\]
+
+The pressure is harmonic, and \(u=v+k^{-2}\nabla p\), with \(v\)
+solenoidal and Helmholtz. Write
+\(\phi_j(r)=r^{-j-\alpha}J_{j+\alpha}(kr)\). A regular Cartesian
+Helmholtz field has one term \(\phi_j P_j\) per degree,
+\(P_j\in(\mathcal H_j)^d\). These expansions can be taken first
+on interior spheres. Each angular coefficient of \(u\) extends
+to \(r=1\) by its radial formula and vanishes there by the zero
+Sobolev trace. Equivalently, one may take the limit of the
+coefficient in a collar, where it is an \(H^1\) function of \(r\).
+
+For \(P_j\in\mathcal T_j\), both \(x\cdot P_j\) and \(\diver P_j\)
+vanish. This channel contributes \(\dim\mathcal T_j\) at every
+zero of \(J_{j+\alpha}\). For each \(\ell\ge1\) the two remaining
+channels with divergence in scalar degree \(\ell\) are
+\[
+ \phi_{\ell-1}\nabla H,\qquad
+ \phi_{\ell+1}X_{\ell+1}G,\qquad H,G\in\mathcal H_\ell .
+\]
+Put \(q_\ell=(\ell+d-2)/(2\ell+d-2)\). Since
+\(x\cdot X_{\ell+1}G=q_\ell r^2G\) and
+\(\diver X_{\ell+1}G=(2\ell+d)q_\ell G\), the Bessel recurrences
+\(\phi_j'=-kr\phi_{j+1}\) and
+\(r\phi_{\ell+1}'+(2\ell+d)\phi_{\ell+1}=k\phi_\ell\) give
+\[
+ \diver(\phi_{\ell-1}\nabla H)=-k\ell\phi_\ell H,\qquad
+ \diver(\phi_{\ell+1}X_{\ell+1}G)=kq_\ell\phi_\ell G.
+\]
+Hence \(H=q_\ell G/\ell\). In degree zero only the second field
+occurs and \(q_0=1\), so zero divergence forces \(G=0\).
+
+In the boundary equation the gradient summand is canceled uniquely
+by the pressure gradient in that degree. The \(X_{\ell+1}\) summand
+must vanish separately by \eqref{eq:splitball}, giving
+\(J_{\ell+1+\alpha}(k)=0\) for nonzero \(G\).
+Conversely these choices give solutions, and no nonzero \(v\)
+can cancel a harmonic gradient throughout the ball for \(k>0\).
+This accounts for all modes, since projection of the divergence
+uses only the two neighboring degrees, and only finitely many orders
+can contribute at fixed \(k\). In dimension three these are the
+toroidal and poloidal modes of \cite{RT}. We have proved
+\begin{equation}
+ N_{\St}=\sum_{j\ge0}\dim\mathcal T_j\,n_j
+                 +\sum_{\ell\ge1}g_\ell^{(d)} n_{\ell+1}.
+ \label{eq:ballstokes}
+\end{equation}
+All contributions add at coincidences.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball}]
+Subtract \eqref{eq:ballstokes} in the definition of \(\mathcal D_d\),
+using \eqref{eq:shift}. The missing scalar degree zero in the second
+sum of \eqref{eq:ballstokes} leaves the term \(n_1\). Thus
+\[
+ \mathcal D_d=n_1+\sum_{j\ge0}
+ (g_{j+1}^{(d)}-2g_j^{(d)}+g_{j-1}^{(d)})\,n_j
+ =n_1+\sum_{j\ge0}g_{j+1}^{(d-2)}n_j .
+\]
+The second difference multiplies the series \eqref{eq:series}
+by \((1-x)^2\). The order \(j+\alpha\) is precisely the order
+of mode \(j+1\) in dimension \(d-2\), giving \eqref{eq:dimensiondrop}.
+
+For \(\nu=(d-4)/2\ge-1/2\), consecutive orders interlace.
+Indeed, the derivatives of \(x^{-\nu}J_\nu\) and
+\(x^{\nu+1}J_{\nu+1}\) are \(-x^{-\nu}J_{\nu+1}\) and
+\(x^{\nu+1}J_\nu\), respectively. The second function vanishes
+at zero, and the two have no common positive zero by ODE uniqueness.
+Rolle's theorem gives strict alternation starting with \(J_\nu\).
+At successive zeros of \(J_\nu\) the values of
+\(J_{\nu+2}=2(\nu+1)J_{\nu+1}/x-J_\nu\) therefore alternate
+in sign. There is at least one zero of \(J_{\nu+2}\) between
+each consecutive pair, while applying adjacent interlacing twice
+gives \(\mathcal Z_{\nu+2}\le \mathcal Z_\nu\). This proves both bounds, including
+at a zero. The assertions about leading terms follow
+from the interval count and the scalar ball law. In a ball of
+dimension at least two every regular ray lies in a central plane,
+and periodicity requires a rational rotation angle, a null set of
+incidence parameters.
+\end{proof}
+
+\subsection{An independent check of the surface coefficient}
+
+For example, on \(B_1^3\) the multiplicities in order \(j+1/2\),
+\(j\ge1\), are \(2j-1\) for buckling and
+\((2j+1)+(2j-1)\one_{\{j\ge2\}}\) for Stokes. Thus
+\begin{equation}
+ N_D-N_{\buck}=n_0+2\sum_{j\ge1}n_j,\qquad
+ 2N_D-N_{\St}=2\sum_{j\ge0}n_j+n_1.
  \label{eq:ball}
 \end{equation}
-
-For \(\ell/R\to t\in(0,1)\) the radial Dirichlet equation gives
+In every \(d\ge3\) one difference of \eqref{eq:series} gives
+\(N_D-N_{\buck}=\sum_{j\ge0}g_j^{(d-1)}n_j\).
+For \(j/R\to t\in(0,1)\),
 \begin{equation}
- \frac{n_\ell(R)}{R}\longrightarrow
+ \frac{n_j(R)}{R}\longrightarrow
  \frac1\pi\int_t^1\sqrt{1-t^2/r^2}\,\dd r
  =\frac{\sqrt{1-t^2}-t\arccos t}{\pi}.
  \label{eq:radial}
 \end{equation}
-Indeed after multiplication by \(r\) the interval potential is
-\(\ell(\ell+1)/r^2\). The Friedrichs condition selects the regular
-solution at zero. The potential is nonnegative, giving
-\(n_\ell=O(R)\) uniformly by comparison with the free interval, and
-there are no terms for \(\ell>R\). For the limit, the potential on
-\((0,t/2)\) eventually exceeds \(R^2\). On the rest of the interval
-make Dirichlet and Neumann cuts at a fixed partition and bound the
-potential by its extrema on each piece. Rounding costs \(O(1)\)
-per piece. Dividing by \(R\) and then refining the partition proves
-\eqref{eq:radial}. The right side integrates to \(1/8\) on \([0,1]\),
-by reversing the order of integration. Dominated convergence for
-the step functions \(n_{\lfloor Rt\rfloor}(R)/R\) gives \(R^2/4+o(R^2)\)
-for both deficits in \eqref{eq:ball}.
+Indeed after multiplication by \(r^{(d-1)/2}\) the interval
+potential is \(((j+\alpha)^2-1/4)/r^2\). The Friedrichs condition
+selects the regular solution at zero. The potential is nonnegative,
+so \(n_j=O(R)\) uniformly by comparison with the free interval,
+and \(n_j=0\) for \(j>R\). On \((0,t/2)\) the potential eventually
+exceeds \(R^2\). On the rest of the interval make Dirichlet and
+Neumann cuts at a fixed partition and bound the potential by its
+extrema on each piece. Rounding costs \(O(1)\) per piece. Divide
+by \(R\) and refine the partition to get \eqref{eq:radial}.
 
-The scalar law on the disk and ball used here follows from
-\eqref{eq:dirichlet} directly. Each nontangential trajectory in a
-ball lies in a central plane, and periodicity requires a rational
-rotation angle in that plane, a null set of incidence parameters.
-On \(B_1^3\), \(a_3V=2/(9\pi)\), \(a_2S=1\) and \(b_3=1/4\).
-We obtain
+Since \(g_j^{(d-1)}\sim 2j^{d-3}/(d-3)!\), dominated convergence
+for the step functions with \(j=\lfloor Rt\rfloor\), followed by
+\(t=rx\) in the reversed integral, gives
+\[
+ \lim_{R\to\infty}\frac{N_D-N_{\buck}}{R^{d-1}}
+ =\frac{2}{\pi(d-3)!(d-1)}
+      \int_0^1x^{d-3}\sqrt{1-x^2}\,\dd x
+ =\frac{\omega_{d-1}^2}{(2\pi)^{d-1}} .
+\]
+The last equality is the beta integral and the duplication formula.
+By \eqref{eq:dimensiondrop} the Stokes deficit has the same limit.
+In particular on \(B_1^3\), \(a_3V=2/(9\pi)\), \(a_2S=1\)
+and \(b_3=1/4\), giving
 \[
  N_{\buck}=\frac{2}{9\pi}R^3-\frac12R^2+o(R^2),\qquad
  N_{\St}=\frac{4}{9\pi}R^3-\frac34R^2+o(R^2).
 \]
+Thus the two deficits agree at order \(R^2\), while their
+difference is exactly \(n_0+n_1=2R/\pi+O(1)\).
 
-\paragraph{Finite checks.}
-The accompanying script checks the reflection and pressure equations,
-the gamma recurrence and finite matrix identities on rational examples.
-Using alternating bounds on the normalized Bessel series and
-interlacing of consecutive orders, it finds the strict disk count
-\(61\,940\) for each problem at \(R=500\). At \(R=300\) the three-ball
-counts are \(1\,864\,505\) for buckling and \(3\,751\,074\) for
-Stokes. It also brackets individual roots at smaller cutoffs and
-evaluates weighted sums. These calculations check the normalizations.
-The remainder estimates and the passage to the sharp cutoff are
-analytic.
+\paragraph{Verification.}
+The accompanying script checks finite instances of the reflection,
+pressure, compression and multiplicity formulas. It recovers the
+strict count \(61\,940\) for both problems on the disk at \(R=500\),
+and \(1\,864\,505\) for buckling and \(3\,751\,074\) for Stokes on
+the three-ball at \(R=300\), using integer bounds on Bessel series.
+
+A separate Lean~4 formalization derives the two laws in
+Theorem~\ref{thm:main} given spectral and geometric inputs, the
+scalar law, numerical index identities, two-sided band estimates
+and a trace bound. It also establishes the planar isodiametric
+inequality and the sphere area \(4\pi\) in \(\RR^3\).
+The PDE realization, the collar and propagation estimates,
+the removal of \np, and Theorems~\ref{thm:forms} and~\ref{thm:ball}
+lie outside this formal reduction.
 
 \section*{Author Contributions and Use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begingroup
 \small
@@ -1524,6 +1947,10 @@ J. Math. Pures Appl. (9) \textbf{57} (1978), no.~2, 133--156.
 \bibitem{Iv} V. Ya. Ivrii,
 \doi{10.1007/BF01086550}{Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary},
 Funct. Anal. Appl. \textbf{14} (1980), no.~2, 98--106.
+
+\bibitem{IvBook} V. Ivrii,
+\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{\emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}},
+author's online text, 9 July 2023, Vol.~I, Chapter~7.
 
 \bibitem{Bab} K. I. Babenko,
 \href{https://www.mathnet.ru/eng/dan45160}{\emph{On the asymptotics of the eigenvalues of the linearized Navier--Stokes equations}},
@@ -1598,10 +2025,23 @@ Oper. Theory Adv. Appl. \textbf{291}, Birkhäuser, Cham, 2023, 549--572.
 \bibitem{RT} B. Rummler and G. Thäter,
 \doi{10.48550/arXiv.2408.06948}{The Stokes eigenvalue problem on balls and annuli in three dimensions: solutions with poloidal and toroidal fields}, arXiv:2408.06948 (2024, revised 2026).
 
+\bibitem{Karp} M. Karpukhin,
+\doi{10.4153/CJM-2018-028-6}{The Steklov problem on differential forms},
+Canad. J. Math. \textbf{71} (2019), no.~2, 417--435.
+
+\bibitem{Forms} F. El Chami, N. Ginoux, G. Habib, O. Makhoul and S. Raulot,
+\doi{10.3842/SIGMA.2026.010}{The buckling and clamped plate problems on differential forms},
+SIGMA \textbf{22} (2026), 010, 22 pp.
+
 \bibitem{PW} Q. Peng and P. Wu,
 \emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards},
 Zenodo preprint (2026),
-\href{https://doi.org/10.5281/zenodo.25235033}{doi:10.5281/zenodo.25235033}.
+\href{https://doi.org/10.5281/zenodo.25514663}{doi:10.5281/zenodo.25514663}.
+
+\bibitem{WP} P. Wu and Q. Peng,
+\emph{Uniform Boundary-Order Separation for Clamped Buckling on Convex Bodies and a Thin-Body Obstruction for No-Slip Stokes},
+Zenodo preprint, 18 December 2026,
+\href{https://doi.org/10.5281/zenodo.25331946}{doi:10.5281/zenodo.25331946}.
 \end{thebibliography}
 \endgroup
 \end{document}

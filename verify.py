@@ -5,7 +5,8 @@ pairs. Bessel signs and root brackets use integers. The Riesz estimates
 are diagnostics, independent of the proof of the asymptotic remainder.
 """
 from fractions import Fraction
-from math import gamma, isclose, pi, sqrt
+from itertools import combinations
+from math import comb, gamma, isclose, pi, sqrt
 
 
 def require(ok, message):
@@ -193,7 +194,7 @@ def bessel_sign(order2, p, q=1):
     over the same positive denominator. The tail alternates with
     decreasing size beyond the truncation. Fail if the signs disagree.
     """
-    require(p > 0 and q > 0 and order2 >= 0, "Bessel arguments")
+    require(p > 0 and q > 0 and order2 >= -1, "Bessel arguments")
     length = 2*((p+q-1)//q) + 20
     den = num = 1
     a, b = -p*p, 2*q*q
@@ -210,10 +211,13 @@ def radial_counts(d, r):
 
     The count at the next lower order increases by zero or one.
     All positive zeros are simple, so the sign determines the parity.
-    The order at index r is at least r and its first zero exceeds r.
+    In dimensions >= 2 the order at r is at least r. In dimension 1
+    start one step higher to ensure that the first positive zero
+    of the starting order exceeds r.
     """
-    counts = [0]*(r+1)
-    for n in range(r-1, -1, -1):
+    start = r + int(d == 1)
+    counts = [0]*(start+1)
+    for n in range(start-1, -1, -1):
         sign = bessel_sign(2*n+d-2, r)
         counts[n] = counts[n+1] + int(sign != (-1)**counts[n+1])
     return counts
@@ -301,11 +305,114 @@ def riesz_test(d, counts):
         print(f"  {name:8s}  estimated B {sum(estimates)/2: .8f}   limit {target: .8f}")
 
 
+def harmonic_dim(d, j):
+    """Dimension by homogeneous polynomials minus their Laplacians."""
+    if j < 0:
+        return 0
+    return comb(d+j-1, j) - (comb(d+j-3, j-2) if j >= 2 else 0)
+
+
+def check_dimension_drop():
+    """Assemble the Stokes channels before subtraction, including the missing monopole."""
+    cases, values = 0, set()
+    for d in range(3, 11):
+        for r in (1, 2, 3, 4, 5, 8, 12, 19, 32, 63, 96):
+            counts = radial_counts(d, r)
+            lower = radial_counts(d-2, r)
+            a = [harmonic_dim(d, j) for j in range(r+2)]
+            scalar = sum(a[j]*counts[j] for j in range(r))
+            buck = sum(a[j]*counts[j+1] for j in range(r))
+            stokes = 0
+            for j in range(r):
+                tangent = d*a[j]-a[j+1]-harmonic_dim(d, j-1)
+                require(tangent >= 0, "negative tangential rank")
+                stokes += tangent*counts[j]
+                if j > 0:
+                    stokes += a[j]*counts[j+1]
+            low_dir = sum(harmonic_dim(d-2, j)*lower[j] for j in range(r))
+            if d == 3:
+                # The unit interval has eigenfrequencies n*pi/2.
+                require(low_dir == 2*r*1000000//3141593 == 2*r*1000000//3141592,
+                        "cosine and sine modes on the interval")
+            err = low_dir - ((d-2)*scalar + buck - stokes)
+            require(err == lower[0]-counts[1] and err in (0, 1), "dimension drop")
+            require(scalar-buck == sum(harmonic_dim(d-1,j)*counts[j] for j in range(r)),
+                    "first angular difference")
+            values.add(err)
+            cases += 1
+    require(values == {0, 1}, "both endpoints of the bound")
+    print(f"Dimension drop and angular ranks passed for {cases} strict counts in d=3,...,10.")
+
+
+def add_forms(*terms):
+    result = {}
+    for form in terms:
+        for a, c in form.items():
+            result[a] = result.get(a, 0) + c
+    return {a:c for a,c in result.items() if c}
+
+
+def multiple(c, form):
+    return {a:c*x for a,x in form.items() if c*x}
+
+
+def exterior(v, form, contract=False):
+    """Exterior multiplication or interior product in an orthonormal basis."""
+    result = {}
+    for a, x in form.items():
+        for i, y in enumerate(v):
+            if not y or ((i in a) != contract):
+                continue
+            r = sum(j < i for j in a)
+            b = a[:r] + (a[r+1:] if contract else (i,)+a[r:])
+            result[b] = result.get(b, 0) + (-1)**r*x*y
+    return {a:c for a,c in result.items() if c}
+
+
+def check_exterior():
+    cases = 0
+    for m in range(1, 7):
+        nu = [0]*m+[1]
+        eta, s = (([Fraction(3,5)], Fraction(4,5)) if m == 1 else
+                  ([Fraction(9,17), Fraction(12,17)]+[0]*(m-2), Fraction(8,17)))
+        eta.append(0)
+        t2 = sum(x*x for x in eta)
+        require(t2+s*s == 1, "unit direction")
+        for j in range(m+1):
+            rank = 0
+            for a in combinations(range(m), j):
+                f = {a:Fraction(1)}
+                g = exterior(eta, f, True)
+                long = multiple(1/t2, exterior(eta, g))
+                trans = add_forms(f, multiple(-1, long))
+                require(not exterior(eta, trans, True) and not exterior(eta, long),
+                        "complementary polarizations")
+                rank += trans.get(a, 0)
+                bf = exterior(eta, f)
+                kstar_k = add_forms(multiple(s*s, trans), long, exterior(eta, bf, True))
+                require(kstar_k == f, "full compression isometry")
+                weight = add_forms(multiple(s, trans), multiple(1/s, long))
+                for sign in (-1, 1):
+                    c = sign*s
+                    v = eta[:-1]+[c]
+                    amplitude = add_forms(f, multiple(-1/c, exterior(nu, g)))
+                    require(not exterior(v, amplitude, True), "transverse lift")
+                    row = exterior(nu, exterior(v, amplitude), True)
+                    require(row == multiple(sign, weight), "endpoint weight")
+                    cases += 1
+            require(rank == comb(m-1,j), "co-closed symbol rank")
+            if j:
+                require(comb(m-1,j-1)+comb(m-1,j) == comb(m,j), "rank recurrence")
+    print(f"Exterior-algebra checks passed for {cases} signed endpoint amplitudes.")
+
+
 def main():
     check_normal_modes()
     check_determinants()
     check_congruences()
     check_gamma()
+    check_exterior()
+    check_dimension_drop()
     for d, benchmark, expected in [(2, 500, (61940, 61940)),
                                    (3, 300, (1864505, 3751074))]:
         for r in (32, 64, 128):

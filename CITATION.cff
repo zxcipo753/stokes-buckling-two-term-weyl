@@ -1,28 +1,24 @@
 cff-version: "1.2.0"
-message: "Please cite the preprint below when using these results or the verification script."
-type: software
+message: "If you use or cite this work, please use the metadata below."
+type: article
 title: "Sharp Two-Term Weyl Laws for the No-Slip Stokes and Clamped Buckling Problems"
-version: "1.0.0"
-date-released: "2026-12-16"
 authors:
-  - family-names: Wu
-    given-names: Peiwei
+  - family-names: "Wu"
+    given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-  - family-names: Peng
-    given-names: Qian
-    email: qianpeng@student.unimelb.edu.au
+  - family-names: "Peng"
+    given-names: "Qian"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-preferred-citation:
-  type: unpublished
-  title: "Sharp Two-Term Weyl Laws for the No-Slip Stokes and Clamped Buckling Problems"
-  authors:
-    - family-names: Wu
-      given-names: Peiwei
-      orcid: "https://orcid.org/0009-0008-3096-1669"
-    - family-names: Peng
-      given-names: Qian
-      email: qianpeng@student.unimelb.edu.au
-      orcid: "https://orcid.org/0009-0009-2486-2485"
-  year: 2026
-  month: 12
-  notes: "Preprint"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "2.0.0"
+doi: "10.5281/zenodo.25634856"
+date-released: "2026-12-25"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/zxcipo753/stokes-buckling-two-term-weyl"
+keywords:
+  - "Stokes operator"
+  - "clamped buckling problem"
+  - "two-term Weyl law"
+  - "spectral geometry"
+  - "differential forms"
+  - "microlocal analysis"
